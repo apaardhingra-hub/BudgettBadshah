@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Financial Futurist</title>
+    <style>
+        :root {
+            --primary-bg: #0a0f1d;
+            --secondary-bg: #131a29;
+            --accent-cyan: #00f0ff;
+            --accent-purple: #8a2be2;
+            --text-bright: #e0e0e0;
+            --grid-glow: rgba(0, 240, 255, 0.08);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Orbitron', 'Exo 2', 'Segoe UI', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-bright);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Cyber Grid Background */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background-image:
+                linear-gradient(var(--grid-glow) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-glow) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: rotateX(45deg) translateZ(-100px);
+            animation: grid-move 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes grid-move {
+            0% { transform: rotateX(45deg) translateZ(-100px) translateY(0); }
+            100% { transform: rotateX(45deg) translateZ(-100px) translateY(50px); }
+        }
+
+        /* Main Content Card */
+        .data-container {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 50px 40px;
+            background: rgba(19, 26, 41, 0.85);
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+            border: 1px solid var(--accent-cyan);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateX(0deg); }
+            50% { transform: translateY(-10px) rotateX(1deg); }
+        }
+
+        /* Title Styles */
+        h1 {
+            color: var(--accent-cyan);
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+
+        .designation {
+            font-size: 1.1em;
+            color: var(--accent-purple);
+            margin-bottom: 40px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Description Text */
+        .description-block {
+            font-size: 1.25em;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-shadow: 0 0 1px rgba(255,255,255,0.2);
+        }
+
+        .highlight {
+            color: var(--accent-cyan);
+            font-weight: bold;
+            position: relative;
+        }
+
+        /* Footer/Status Bar */
+        .status-bar {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #666;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            background-color: #00ff00;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 8px #00ff00;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Scanlines */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0) 0px,
+                rgba(0, 0, 0, 0) 1px,
+                rgba(0, 0, 0, 0.03) 2px,
+                rgba(0, 0, 0, 0.03) 3px
+            );
+            pointer-events: none;
+            z-index: 3;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="cyber-grid"></div>
+    <div class="scanline"></div>
+
+    <div class="data-container">
+        <h1>The Spreadsheet Sorcerer</h1>
+        <div class="designation">// FISCAL_ARCHITECT //</div>
+
+        <p class="description-block">
+            A <span class="highlight">wizard of the wallet</span> who can conjure a five-course meal from a dollar-store haul. He sees sales as a symphony of savings, calculating price-per-unit faster than a barista can spell "frappuccino."
+        </p>
+
+        <p class="description-block">
+            His love language is a meticulously crafted budget, and his idea of a wild night is comparing gas mileage.
+        </p>
+
+        <p class="description-block">
+            He is the <span class="highlight">Financial Futurist</span>.
+        </p>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-dot"></span>
+                <span>OPTIMIZING_ASSETS</span>
+            </div>
+            <div class="status-item">
+                <span class="status-dot" style="background-color: #ffcc00; box-shadow: 0 0 8px #ffcc00;"></span>
+                <span>RISK_ANALYSIS: LOW</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
